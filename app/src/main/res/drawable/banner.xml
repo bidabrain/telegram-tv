@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 320x180 TV launcher banner. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="320dp"
+    android:height="180dp"
+    android:viewportWidth="320"
+    android:viewportHeight="180">
+    <path android:fillColor="#14171D" android:pathData="M0,0 h320 v180 h-320 z" />
+    <path
+        android:fillColor="#2A2F3A"
+        android:pathData="M110,45 h100 a12,12 0 0 1 12,12 v56 a12,12 0 0 1 -12,12 h-100 a12,12 0 0 1 -12,-12 v-56 a12,12 0 0 1 12,-12 z" />
+    <path android:fillColor="#5AB3F0" android:pathData="M148,64 L182,85 L148,106 z" />
+    <path android:fillColor="#8A93A6" android:pathData="M135,138 h50 v6 h-50 z" />
+</vector>
