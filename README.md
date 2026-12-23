@@ -62,7 +62,13 @@ unzip /tmp/tdlib/tdlib.zip -d .
 ```bash
 ./gradlew assembleRelease
 ```
-产物在 `app/build/outputs/apk/release/app-release.apk`。设置了 `HK1_KEYSTORE`（keystore 文件路径）、`HK1_KEYSTORE_PASSWORD`、`HK1_KEY_ALIAS`、`HK1_KEY_PASSWORD` 四个环境变量时用正式密钥签名，否则用本机的 debug 密钥。GitHub Actions 里对应的 Secrets 是 `HK1_KEYSTORE_BASE64`（keystore 文件的 base64）和后三个。
+产物在 `app/build/outputs/apk/release/app-release.apk`。环境变量 `KEYSTORE`（keystore 文件路径）设了就用它签名，否则用本机的 debug 密钥。密码和别名默认是 Android debug 密钥的固定值（`android` / `androiddebugkey`），所以直接用某台电脑的 `debug.keystore` 时什么都不用再设；用别的密钥时再设 `KEYSTORE_PASSWORD`、`KEY_ALIAS`、`KEY_PASSWORD`。
+
+GitHub Actions 里只需要一个 Secret：`KEYSTORE_BASE64`，内容是 keystore 文件的 base64。用本机的 debug 密钥时（这样 CI 编的版本能直接覆盖本机编的版本）：
+```powershell
+[Convert]::ToBase64String([IO.File]::ReadAllBytes("$HOME\.android\debug.keystore")) | Set-Clipboard
+```
+把剪贴板内容粘贴到仓库 Settings → Secrets and variables → Actions 里新建的 `KEYSTORE_BASE64`。这个文件就是你的签名身份，不要放进仓库。用别的密钥时另外再加 `KEYSTORE_PASSWORD`、`KEY_ALIAS`、`KEY_PASSWORD` 三个 Secret。
 
 推送到 main 后 GitHub Actions 会自动编译，APK 在构建产物 `tg-tv-<版本>` 里。推送 `v<版本>` 标签（例如 `v1.0`）会自动发布一个 Release。
 

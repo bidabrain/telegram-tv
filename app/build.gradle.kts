@@ -39,15 +39,17 @@ android {
     sourceSets["main"].java.srcDir(File(tdlibDir, "java"))
     sourceSets["main"].jniLibs.srcDir(File(tdlibDir, "libs"))
 
-    // Release signing: same variables as remote-app (HK1_KEYSTORE, HK1_KEYSTORE_PASSWORD,
-    // HK1_KEY_ALIAS, HK1_KEY_PASSWORD). Without them the local debug key is used.
-    val ks = System.getenv("HK1_KEYSTORE")?.takeIf { it.isNotBlank() && file(it).exists() }
+    // Release signing: KEYSTORE = path of the keystore. Password and alias default to the values every
+    // Android debug keystore uses, so a debug.keystore works with no other settings; set
+    // KEYSTORE_PASSWORD, KEY_ALIAS, KEY_PASSWORD for any other key. Without KEYSTORE the local debug key is used.
+    val ks = System.getenv("KEYSTORE")?.takeIf { it.isNotBlank() && file(it).exists() }
     signingConfigs {
         if (ks != null) create("release") {
             storeFile = file(ks)
-            storePassword = System.getenv("HK1_KEYSTORE_PASSWORD")
-            keyAlias = System.getenv("HK1_KEY_ALIAS")
-            keyPassword = System.getenv("HK1_KEY_PASSWORD")
+            fun env(name: String, default: String) = System.getenv(name)?.takeIf { it.isNotBlank() } ?: default
+            storePassword = env("KEYSTORE_PASSWORD", "android")
+            keyAlias = env("KEY_ALIAS", "androiddebugkey")
+            keyPassword = env("KEY_PASSWORD", "android")
         }
     }
 

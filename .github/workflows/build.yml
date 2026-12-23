@@ -82,22 +82,22 @@ jobs:
 
       - name: Signing key
         env:
-          KEYSTORE_BASE64: ${{ secrets.HK1_KEYSTORE_BASE64 }}
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
         run: |
           if [ -n "$KEYSTORE_BASE64" ]; then
             echo "$KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/release.jks"
-            echo "HK1_KEYSTORE=$RUNNER_TEMP/release.jks" >> "$GITHUB_ENV"
+            echo "KEYSTORE=$RUNNER_TEMP/release.jks" >> "$GITHUB_ENV"
           else
-            echo "::warning::HK1_KEYSTORE_BASE64 secret not set; APK signed with a debug key"
+            echo "::warning::KEYSTORE_BASE64 secret not set; APK signed with a throwaway debug key"
           fi
 
       - name: Build
         env:
           TG_API_ID: ${{ secrets.TG_API_ID }}
           TG_API_HASH: ${{ secrets.TG_API_HASH }}
-          HK1_KEYSTORE_PASSWORD: ${{ secrets.HK1_KEYSTORE_PASSWORD }}
-          HK1_KEY_ALIAS: ${{ secrets.HK1_KEY_ALIAS }}
-          HK1_KEY_PASSWORD: ${{ secrets.HK1_KEY_PASSWORD }}
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
         run: |
           [ -n "$TG_API_ID" ] || echo "::warning::TG_API_ID / TG_API_HASH secrets not set; the APK will only show a 'not configured' message"
           echo "sdk.dir=$ANDROID_HOME" > local.properties
